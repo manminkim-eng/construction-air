@@ -5,7 +5,7 @@ const {chromium}=require(process.env.MM_PW||'playwright');const path=require('pa
  const ctx=await b.newContext();await setup(ctx);const p=await ctx.newPage();
  await p.goto('http://127.0.0.1:'+PORT+'/manual/index.html');
  await p.addStyleTag({content:'@media print{.pfoot{display:none!important}}'});
- await p.evaluate(async()=>{for(const i of document.images)i.loading='eager';await document.fonts.ready;});await p.waitForTimeout(2500);
+ await p.evaluate(async()=>{for(const i of document.images)i.loading='eager';await Promise.all([...document.images].map(i=>i.complete&&i.naturalWidth?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,60000)})));await document.fonts.ready;});await p.waitForTimeout(2500);
  const nkr='data:font/woff2;base64,'+fs.readFileSync(path.join(M,'assets/fonts/NotoSansKR-var.woff2')).toString('base64');
  await p.pdf({path:path.join(M,name),format:'A4',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',
   footerTemplate:'<style>@font-face{font-family:NKR;src:url('+nkr+') format("woff2")}</style><div style="width:100%;font-size:8px;color:#666;padding:0 12mm;display:flex;justify-content:space-between;font-family:NKR,sans-serif"><span>'+foot+'</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
