@@ -54,7 +54,7 @@ const SHOTS=[
  {id:'s30_work_adj',pre:"__go(3);chWork(6,5)",clip:'#stepContent .alert-info',union:'row:조정됨',m:[['#stepContent .alert-info','조정값 유지 안내'],['row:조정됨','「조정됨」 표시']]},
  {id:'s31_overlap',pre:"__A();S.proj.conds=[4,8,12,5,0,2];S.proj.preset='none';refresh();__go(4)",clip:'#stepContent .cond-grid',union:'#stepContent .alert-warning',m:[['#stepContent .cond-grid','체감온도 33 + 일최고온도 33'],['#stepContent .alert-warning','겹침 경고']]},
  {id:'s32_blocked',clip:'#stepContent .nw-tbl',m:[['row:작업 불가 달','작업 불가 달 — 달력일수 전체 계상'],['#stepContent .nw-tbl tr.sum-row','합계']]},
- {id:'s33_a4_check',pre:"switchTab('a4');scrollTo(0,0)",wait:1200,clip:'#a4-content .a4-section:nth-child(6)',union:'txt:⚠ 입력 확인',post:"__A()",m:[['row:작업 불가','작업 불가 달'],['txt:⚠ 입력 확인','⚠ 입력 확인 줄']]},
+ {id:'s33_a4_check',pre:"switchTab('a4');scrollTo(0,0)",wait:1200,clip:'#a4-content .a4-section:nth-child(6)',union:'txt:입력 확인',post:"__A()",m:[['row:작업 불가','작업 불가 달'],['txt:입력 확인','입력 확인 줄']]},
 ];
 (async()=>{
  const s=await server(repo,PORT);const b=await chromium.launch();
