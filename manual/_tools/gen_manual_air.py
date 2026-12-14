@@ -20,6 +20,7 @@ BN, ADJ, BLK = EX['B_non'], EX['adj'], EX['blk']
 
 VER = 'Ver-6.1'
 WEB = 'v6.1.5'
+TOOL = 'v6.1.16'   # 대상 프로그램 판(2026-12-14) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-11-24'
 PDF = 'AIR_사용자매뉴얼_Ver-6.1.pdf'
 APP_URL = 'https://manminkim-eng.github.io/construction-air/'
@@ -55,6 +56,7 @@ EXTRA_CSS = """<style>
 #fig-s08_work,#fig-s30_work_adj{max-width:760px}
 #fig-s17_help_howto,#fig-s18_help_prep,#fig-s19_help_nw,#fig-s20_help_verify,#fig-s21_help_weather{max-width:560px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media print,screen and (min-width:768px){.k1m td:first-child,.k1m th:first-child{white-space:nowrap}.k2 td:first-child{min-width:170px}}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 @media (max-width:760px){.tri{grid-template-columns:1fr}}
 @media print{
@@ -69,6 +71,7 @@ EXTRA_CSS = """<style>
 }
 </style>"""
 K = lambda t: '<div class="k1">' + t + '</div>'
+KM = lambda t: '<div class="k1m">' + t + '</div>'   # 첫 칸 한 줄(화면 768px 이상 · 인쇄)
 BR = lambda t: '<div class="brk">' + t + '</div>'
 
 TOC = [
@@ -87,7 +90,7 @@ S = []
 S.append(f"""{EXTRA_CSS}<section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
 <p class="lead">건축공사 공기산정 시스템은 준비기간·작업일수·비작업일수·정리기간을 더해 공공 건설공사의 공사기간을 산정하고, A4 공기산정 근거서로 출력하는 웹 계산도구입니다. 비작업일수는 가이드라인 부록의 96개 기상 관측 지점 통계와 법정공휴일로 월별 계산합니다. 발주청 담당자와 설계자가 화면 순서대로 따라 하며 공사기간 산정근거를 만들 수 있도록 작성했습니다.</p>
 {K(T([
- ['대상 프로그램', f'건축공사 공기산정 시스템 <b>MANMIN {VER}</b> (웹 {WEB}, 2026-11-24) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
+ ['대상 프로그램', f'건축공사 공기산정 시스템 <b>MANMIN {VER}</b> (웹 {TOOL}, 2026-12-14) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
  ['접속 주소', f'<a href="{APP_URL}" target="_blank" rel="noopener">manminkim-eng.github.io/construction-air</a>'],
  ['매뉴얼 판', f'<b>{VER}</b> (웹 6.1.x 묶음 표기 — 화면 「Ver-6.1」과 같음) · 작성일 {DATE} · 작성 김만민 건축사(㈜대성건축사사무소)'],
  ['내려받기', f'<a href="{PDF}" download>PDF(A4)</a> · <a href="../index.html">공기산정 시스템 열기</a>'],
@@ -403,7 +406,7 @@ S.append(f"""<section class="ch" id="ch5"><h2><span class="n">05</span>실무 �
 {fig('s22_var_input', '예제 B 입력 — 공동주택', ['공동주택 — 준비 45/60일(가이드라인 예시)', '지상 15층', '지하 2층', '연면적', '택지 유형 — 택지지구 45일(기본) · 비택지지구 60일'])}
 <div class="pair"><div>{fig('s23_var_nw', '예제 B 월별 비작업일수 — 서울', ['7월 — 혹서기', '합계'])}</div>
 <div>{fig('s24_var_result', '예제 B 결과와 산정공식 비교', ['총 공사기간', '공동주택 산정공식', '차이'])}</div></div>
-{T([
+{KM(T([
  ['① 준비기간', '공동주택 · 택지지구 (가이드라인 예시)', f"{Bx['prep']}일"],
  ['② 작업일수', '공종별 합계 (MANMIN 참고값)', f"{Bx['work']}일"],
  ['③ 비작업일수', f"{stn(pb['stn'])} · 철근콘크리트공사 기상조건 · {len(Bx['months'])}개월", f"{Bx['nw']}일"],
@@ -411,7 +414,7 @@ S.append(f"""<section class="ch" id="ch5"><h2><span class="n">05</span>실무 �
  ['공사기간', '① + ② + ③ + ④', f"<b>{Bx['tot']}일</b>"],
  ['산정공식(공동주택)', f"Y = −21.674 + 7.953×{pb['fa']} + 116.835×ln({pb['cost']}) ≈ {Bx['val']['Y']}일 → + 준비 + 정리 = {Bx['val']['std']}일", f"차이 +{Bx['val']['dev']}%"],
  ['준공 예정일', '착공 2027. 4. 1. + 공사기간', Bx['end']],
-], ['구분', '예제 B', '값'], num_cols=(2,))}
+], ['구분', '예제 B', '값'], num_cols=(2,)))}
 {fig('s25_var_a4page', f"예제 B 근거서 — 공사기간 {Bx['tot']}일")}
 <p>예제 B는 산정 공사기간이 산정공식보다 {Bx['val']['dev']}% 길어 「재검토 권고(±20 % 밖)」입니다. 층당 마감 공종 일수(참고값)가 고층에서 크게 늘어나기 때문입니다. 택지 유형을 비택지지구로 바꾸면 준비기간 {BN['prep']}일 · 공사기간 {c(BN['tot'])}일(준공 {BN['end']})이 됩니다. 두 예제 모두 참고값 공종표의 한계를 보여 주며, 실무에서는 공종별 수량과 1일 작업량으로 다시 산출해야 합니다.</p>
 </section>""")
